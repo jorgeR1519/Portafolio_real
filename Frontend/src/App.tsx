@@ -206,6 +206,13 @@ const portfolioProjects: Project[] = [
 
 const experience = [
   {
+    company: 'NTT DATA Europe & Latam',
+    role: 'Junior Pentester',
+    period: 'Diciembre 2026 - Actualidad',
+    summary:
+      'Jornada completa en modalidad remota, con ubicación laboral en Bogotá, Colombia. Rol enfocado en ciberseguridad ofensiva y seguridad de aplicaciones web y APIs, con fundamentos de programación, análisis de código fuente, OWASP Top 10, Linux, redes y herramientas como Burp Suite y Nmap.',
+  },
+  {
     company: 'PRONTO S.A.S.',
     role: 'Desarrollador Full Stack',
     period: 'Marzo 2026 - Mayo 2026',
@@ -243,7 +250,23 @@ const education = [
 
 const skillGroups = [
   {
-    title: 'Lenguajes y frameworks',
+    title: 'Pentesting web y APIs',
+    items: [
+      'OWASP Top 10',
+      'Burp Suite',
+      'Autenticación y autorización',
+      'BOLA / IDOR',
+      'Validación de entradas',
+      'Análisis de solicitudes HTTP',
+      'Reportes y remediación',
+    ],
+  },
+  {
+    title: 'Herramientas y entorno',
+    items: ['Linux', 'Nmap', 'Wfuzz', 'SQLmap', 'Nikto', 'Git / GitHub', 'Docker'],
+  },
+  {
+    title: 'Desarrollo y análisis de código',
     items: [
       'PHP / Laravel',
       'Python / Django / Flask',
@@ -268,14 +291,9 @@ const skillGroups = [
     ],
   },
   {
-    title: 'Seguridad',
+    title: 'Seguridad de aplicaciones',
     items: [
-      'OWASP Top 10',
-      'Burp Suite',
-      'nmap',
-      'sqlmap',
-      'Nikto',
-      'wfuzz',
+      'Control de acceso por roles',
       'JWT',
       'bcrypt',
       'Sanitizacion de entradas',
@@ -344,11 +362,11 @@ const sectionIcons: Record<string, string> = {
 
 const tabs: { id: WindowTab; label: string; hint: string }[] = [
   { id: 'about', label: 'Sobre mi', hint: 'Perfil y enlaces' },
+  { id: 'bounty', label: 'Bug Bounty', hint: 'Hallazgos y reportes públicos' },
   { id: 'experience', label: 'Experiencia', hint: 'Trayectoria profesional' },
   { id: 'education', label: 'Educacion', hint: 'Formacion academica' },
-  { id: 'skills', label: 'Skills', hint: 'Stack y seguridad' },
-  { id: 'projects', label: 'Proyectos', hint: 'Repositorios y demos' },
-  { id: 'bounty', label: 'Bug Bounty', hint: 'bpost y divulgación responsable' },
+  { id: 'skills', label: 'Skills', hint: 'Pentesting, código y herramientas' },
+  { id: 'projects', label: 'Proyectos', hint: 'Laboratorios, scripts y desarrollo' },
   { id: 'certifications', label: 'Certificaciones', hint: 'Credenciales' },
   { id: 'contact', label: 'Contactarme', hint: 'Canal directo' },
 ]
@@ -490,7 +508,8 @@ function App() {
             </div>
             <div className="about-card about-card--wide">
               <div className="identity-block">
-                <h3>Desarrollador Full Stack</h3>
+                <h3>Pentester Junior / Ethical Hacker</h3>
+                <p className="identity-block__role">Junior Pentester en NTT DATA Europe &amp; Latam</p>
                 <p className="inline-icon-row">
                   <img
                     className="section-icon"
@@ -517,26 +536,28 @@ function App() {
                 </p>
               </div>
               <p className="section__text">
-                Tecnólogo en Análisis y Desarrollo de Software y estudiante de
-                Ingeniería en Sistemas. Desarrollo aplicaciones full stack,
-                automatizaciones e integraciones con IA con Laravel, FastAPI,
-                Python y React. Tengo experiencia en APIs REST, autenticación,
-                gestión de roles y soluciones que mejoran procesos de negocio.
+                Actualmente trabajo como Junior Pentester en NTT DATA Europe
+                &amp; Latam, con enfoque en seguridad ofensiva de aplicaciones web
+                y APIs REST. Soy tecnólogo en Análisis y Desarrollo de Software
+                y estudiante de Ingeniería en Sistemas. Mi experiencia previa en
+                desarrollo full stack me ayuda a analizar código, comprender la
+                lógica de negocio y proponer remediaciones desde la perspectiva
+                del desarrollo seguro.
               </p>
               <p className="section__text">
-                Busco oportunidades como desarrollador para aportar en la
-                construcción de aplicaciones, automatización y entrega de
-                soluciones funcionales. Como actividad complementaria, participo
-                en bug bounty y cuento con las certificaciones eJPTv2 e ISO/IEC
-                27001 Foundation: conocimientos que aplico al desarrollo seguro.
+                Cuento con las certificaciones eJPTv2 e ISO/IEC 27001 Foundation
+                y experiencia práctica en bug bounty: un hallazgo aceptado en
+                bpost de severidad alta (CVSS 7.5) y dos reportes duplicados en
+                Netafim. Documento el impacto observado y propongo remediaciones,
+                con énfasis en el aprendizaje continuo y la divulgación responsable.
               </p>
               <ul className="stack-list stack-list--spaced">
-                <li>FastAPI</li>
-                <li>React</li>
-                <li>Laravel</li>
-                <li>Django</li>
-                <li>Node.js</li>
-                <li>Seguridad</li>
+                <li>Seguridad web y APIs</li>
+                <li>OWASP Top 10</li>
+                <li>Burp Suite</li>
+                <li>Linux / Nmap</li>
+                <li>Análisis de código</li>
+                <li>Python</li>
               </ul>
               <div className="blog-card">
                 <p className="project-card__index">Portafolio / Writeups</p>
@@ -631,7 +652,7 @@ function App() {
         <section className="window-pane">
           <div className="window-pane__header">
             <p className="eyebrow">Skills</p>
-            <h2>Stack, automatizacion y seguridad</h2>
+            <h2>Pentesting, herramientas y desarrollo seguro</h2>
             <p className="terminal-prompt">jorge@portfolio:~$ scan --skills --security</p>
           </div>
           <div className="skills-grid">
@@ -674,7 +695,7 @@ function App() {
         <section className="window-pane">
           <div className="window-pane__header">
             <p className="eyebrow">Proyectos</p>
-            <h2>Proyectos de desarrollo destacados</h2>
+            <h2>Laboratorios, scripts y proyectos de desarrollo</h2>
             <p className="terminal-prompt">jorge@portfolio:~$ ls proyectos-realizados</p>
           </div>
           <>
@@ -767,14 +788,14 @@ function App() {
       return (
         <section className="window-pane" aria-labelledby="bounty-title">
           <div className="window-pane__header">
-            <p className="eyebrow">Actividad complementaria · Bug Bounty</p>
+            <p className="eyebrow">Bug Bounty y divulgación responsable</p>
             <h2 id="bounty-title">Hallazgos con impacto real</h2>
             <p className="terminal-prompt">jorge@portfolio:~$ cat responsible-disclosure.log</p>
             <p className="section__text">
-              Complemento mi trabajo como desarrollador con investigación de
-              seguridad en aplicaciones web y APIs. Esta práctica me ayuda a
-              mejorar la validación de entradas, la autenticación y los controles
-              de acceso de las soluciones que construyo.
+              Experiencia práctica en investigación de seguridad web y APIs:
+              validación de entradas, autenticación y autorización a nivel de
+              objeto. Los reportes documentan el impacto demostrado, las
+              limitaciones de las pruebas y las recomendaciones de remediación.
             </p>
           </div>
           <div className="bounty-summary" aria-label="Resultados de bug bounty">
@@ -995,13 +1016,13 @@ function App() {
           <div className="hero-window__copy">
             <p className="eyebrow">Terminal Portfolio</p>
             <h1>Jorge Enrique Renteria Mosquera</h1>
-            <p className="hero__lead">Desarrollador Full Stack</p>
-            <p className="terminal-prompt">jorge@portfolio:~$ init --full-stack --security</p>
+            <p className="hero__lead">Pentester Junior / Ethical Hacker</p>
+            <p className="terminal-prompt">jorge@portfolio:~$ init --web-security --api-security</p>
             <p className="hero__text">
-              Desarrollo aplicaciones web, APIs REST, automatizaciones e
-              integraciones con IA. Tecnólogo en Desarrollo de Software y
-              estudiante de Ingeniería en Sistemas, en búsqueda de oportunidades
-              como desarrollador.
+              Seguridad ofensiva de aplicaciones web y APIs, con base en
+              desarrollo de software y análisis de código. Certificado eJPTv2 e
+              ISO/IEC 27001 Foundation, con un hallazgo aceptado en bpost
+              (CVSS 7.5) y dos reportes duplicados en Netafim.
             </p>
             <div className="hero__microdata">
               <span>
@@ -1033,9 +1054,9 @@ function App() {
               <button
                 type="button"
                 className="button button--primary"
-                onClick={() => setActiveTab('projects')}
+                onClick={() => setActiveTab('bounty')}
               >
-                Abrir proyectos
+                Ver hallazgos y reportes
               </button>
               <button
                 type="button"
@@ -1044,8 +1065,8 @@ function App() {
               >
                 Ver experiencia
               </button>
-              <button type="button" className="button button--ghost" onClick={() => setActiveTab('bounty')}>
-                Logros en Bug Bounty
+              <button type="button" className="button button--ghost" onClick={() => setActiveTab('projects')}>
+                Laboratorios y proyectos
               </button>
               <a
                 href="https://github.com/jorgeR1519?tab=repositories"
@@ -1072,6 +1093,10 @@ function App() {
           <aside className="hero-window__panel">
             <div className="hero-window__stats">
               <span className="hero__badge">Sistema activo</span>
+              <div className="stat-box">
+                <strong>7.5 CVSS</strong>
+                <span>Hallazgo aceptado en bpost · Alta</span>
+              </div>
               <div className="stat-box">
                 <img
                   className="card-icon card-icon--small"

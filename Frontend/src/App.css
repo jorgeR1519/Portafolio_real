@@ -316,6 +316,21 @@
   margin-bottom: 4px;
 }
 
+.identity-block .identity-block__role {
+  color: var(--accent-soft);
+  margin-bottom: 16px;
+}
+
+.identity-block .inline-icon-row {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.identity-block .inline-icon-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .inline-icon-row {
   display: inline-flex;
   align-items: center;
