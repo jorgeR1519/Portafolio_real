@@ -102,19 +102,27 @@ const bountyReports = [
 const certifications = [
   {
     id: 1,
-    title: 'ISO 27001 Foundation',
-    issuer: 'ISO/IEC 27001',
-    year: '2026 - 2028',
+    title: 'CVSS v4.0',
+    issuer: 'FIRST Learning',
+    year: 'Completado · 23 diciembre 2026',
+    kind: 'Certificado de formación',
     description:
-      'Base formal en gestion de seguridad de la informacion y controles asociados a entornos organizacionales.',
+      'Formación completada sobre Common Vulnerability Scoring System v4.0, enfocada en la valoración y comunicación de la severidad de vulnerabilidades.',
+    url: 'https://github.com/jorgeR1519/certificaciones/blob/main/FIRST-CVSS-v4.0-Jorge-Renteria.pdf',
+    linkLabel: 'Ver certificado PDF',
+    documentUrl: null,
   },
   {
     id: 2,
     title: 'eJPTv2',
     issuer: 'eLearnSecurity / INE Security',
-    year: '2025 - 2028',
+    year: '14 septiembre 2025 - 14 septiembre 2028',
+    kind: 'Certificación profesional',
     description:
       'Certificacion enfocada en penetration testing, enumeracion, explotacion y fundamentos practicos de seguridad ofensiva.',
+    url: 'https://certs.ine.com/6cf4accb-9256-4b79-b632-6125a3655617#acc.g2q9uJWU',
+    linkLabel: 'Verificar credencial en INE',
+    documentUrl: 'https://github.com/jorgeR1519/certificaciones/blob/main/eJPTv2-Jorge-Renteria.png',
   },
 ]
 
@@ -545,7 +553,7 @@ function App() {
                 del desarrollo seguro.
               </p>
               <p className="section__text">
-                Cuento con las certificaciones eJPTv2 e ISO/IEC 27001 Foundation
+                Cuento con la certificación eJPTv2 y la formación CVSS v4.0 de FIRST
                 y experiencia práctica en bug bounty: un hallazgo aceptado en
                 bpost de severidad alta (CVSS 7.5) y dos reportes duplicados en
                 Netafim. Documento el impacto observado y propongo remediaciones,
@@ -849,7 +857,7 @@ function App() {
         <section className="window-pane">
           <div className="window-pane__header">
             <p className="eyebrow">Certificaciones</p>
-            <h2>Credenciales y validacion tecnica</h2>
+            <h2>Certificaciones y formación</h2>
             <p className="terminal-prompt">jorge@portfolio:~$ verify --certs</p>
           </div>
           <div className="certifications-grid">
@@ -861,12 +869,29 @@ function App() {
                   alt="Icono de certificacion"
                 />
                 <div className="cert-card__badge">{certification.year}</div>
-                <p className="project-card__index">Certificacion</p>
+                <p className="project-card__index">{certification.kind}</p>
                 <h3>{certification.title}</h3>
                 <p className="cert-card__issuer">{certification.issuer}</p>
                 <p>{certification.description}</p>
+                <div className="project-card__links">
+                  <a href={certification.url} target="_blank" rel="noreferrer">
+                    {certification.linkLabel}
+                    <span className="sr-only">: {certification.title}</span>
+                  </a>
+                  {certification.documentUrl ? (
+                    <a href={certification.documentUrl} target="_blank" rel="noreferrer">
+                      Ver copia del certificado
+                      <span className="sr-only">: {certification.title}</span>
+                    </a>
+                  ) : null}
+                </div>
               </article>
             ))}
+          </div>
+          <div className="hero__actions">
+            <a className="button button--secondary" href="https://github.com/jorgeR1519/certificaciones" target="_blank" rel="noreferrer">
+              Abrir repositorio de certificaciones
+            </a>
           </div>
         </section>
       )
@@ -1020,8 +1045,8 @@ function App() {
             <p className="terminal-prompt">jorge@portfolio:~$ init --web-security --api-security</p>
             <p className="hero__text">
               Seguridad ofensiva de aplicaciones web y APIs, con base en
-              desarrollo de software y análisis de código. Certificado eJPTv2 e
-              ISO/IEC 27001 Foundation, con un hallazgo aceptado en bpost
+              desarrollo de software y análisis de código. Certificado eJPTv2,
+              con formación CVSS v4.0 de FIRST, un hallazgo aceptado en bpost
               (CVSS 7.5) y dos reportes duplicados en Netafim.
             </p>
             <div className="hero__microdata">
@@ -1112,8 +1137,8 @@ function App() {
                   src={sectionIcons.certifications}
                   alt="Icono de certificaciones"
                 />
-                <strong>02</strong>
-                <span>Certificaciones</span>
+                <strong>{String(certifications.length).padStart(2, '0')}</strong>
+                <span>Certificaciones y formación</span>
               </div>
               <div className="stat-box">
                 <img
